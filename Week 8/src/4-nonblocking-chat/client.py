@@ -28,7 +28,7 @@ def handle_connection(sock):
                 print("remote site disconnected")
                 sock.close()
                 break
-            text = encoded_text.decode()
+            text = encoded_text.decode().rstrip("\r\n")
             print(">>", text, "<<")
         except ConnectionResetError:
             print("remote site disconnected")
@@ -50,4 +50,5 @@ if __name__ == "__main__":
             sock = socket.socket(socket.AF_INET, \
                                  socket.SOCK_STREAM)
             sleep(1)
+    print("Connected to server. Type a message and press Enter:")
     handle_connection(sock)

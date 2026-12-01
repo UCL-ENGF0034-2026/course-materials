@@ -51,7 +51,7 @@ def handle_connection(sock):
                 sock.close()
                 break
             # Decode the received bytes to a string
-            text = encoded_text.decode()
+            text = encoded_text.decode().rstrip("\r\n")
             # Display the received message to the user
             print(">>", text, "<<")
 
@@ -72,5 +72,6 @@ if __name__ == "__main__":
             sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
             sleep(1)  # Wait for 1 second before retrying
 
+    print("Connected to server. Type a message and press Enter:")
     # Start handling the connection once connected
     handle_connection(sock)
